@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: aether-secure-proxy
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: APP_NAME
+        value: Aether Proxy
+      - key: UPSTREAM_URL
+        sync: false
+      - key: DASHBOARD_TOKEN
+        generateValue: true
+      - key: PROXY_TOKEN
+        generateValue: true
+      - key: PROXY_PREFIX
+        value: /proxy
+      - key: VERIFY_TLS
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: GENERAL_RATE_LIMIT
+        value: "240"
+      - key: PROXY_RATE_LIMIT
+        value: "120"
